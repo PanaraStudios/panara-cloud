@@ -1,0 +1,70 @@
+"use client";
+
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+
+interface Props {
+	status:
+		| "running"
+		| "error"
+		| "done"
+		| "idle"
+		| "cancelled"
+		| undefined
+		| null;
+	className?: string;
+}
+
+export const StatusTooltip = ({ status, className }: Props) => {
+	return (
+		<TooltipProvider delay={0}>
+			<Tooltip>
+				<TooltipTrigger>
+					{status === "idle" && (
+						<div
+							className={cn(
+								"size-3.5 rounded-full bg-muted-foreground dark:bg-card",
+								className,
+							)}
+						/>
+					)}
+					{status === "error" && (
+						<div
+							className={cn("size-3.5 rounded-full bg-destructive", className)}
+						/>
+					)}
+					{status === "done" && (
+						<div
+							className={cn("size-3.5 rounded-full bg-success", className)}
+						/>
+					)}
+					{status === "cancelled" && (
+						<div
+							className={cn(
+								"size-3.5 rounded-full bg-muted-foreground",
+								className,
+							)}
+						/>
+					)}
+					{status === "running" && (
+						<div className={cn("size-3.5 rounded-full bg-info", className)} />
+					)}
+				</TooltipTrigger>
+				<TooltipContent align="center">
+					<span>
+						{status === "idle" && "Idle"}
+						{status === "error" && "Error"}
+						{status === "done" && "Done"}
+						{status === "running" && "Running"}
+						{status === "cancelled" && "Cancelled"}
+					</span>
+				</TooltipContent>
+			</Tooltip>
+		</TooltipProvider>
+	);
+};

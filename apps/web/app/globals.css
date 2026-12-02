@@ -1,0 +1,1293 @@
+/* Panara Cloud's theme: the Panara Studio design system (panara.studio) on the
+   shadcn/ui kit it was built on. A black field with violet light, cool greys,
+   Bricolage Grotesque and Geist Mono, sentence case, pill buttons. Dark is the
+   default; light keeps the same violets, type and shapes on a white field.
+
+   Naming: shadcn semantic names (--primary, --accent, --muted …) stay so the
+   components port 1:1; --primary is the violet. Raw tokens (--violet-*,
+   --bg, --surface …) are the studio's names where it has one. */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Panara Cloud: plugins its screens use (prose for markdown, ANSI log colours). */
+@plugin "@tailwindcss/typography";
+@plugin "fancy-ansi/plugin";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────────────────── raw tokens ───────────────────────── */
+
+/* Light is :root and dark is .dark, as next-themes toggles the class; dark is
+   the default theme (components/providers/theme.tsx, public/theme.js). */
+:root {
+	/* the studio's violets; the same in both themes */
+	--violet: #7c3aed;
+	--violet-hi: #8b5cf6;
+	--violet-lo: #6d28d9;
+	--violet-edge: #5b21b6;
+	--lilac: #c4b5fd;
+	--glow: 124 58 237;
+
+	/* cool neutrals, the studio's greys carried over to a white field */
+	--neutral-0: #ffffff;
+	--neutral-50: #fafafb;
+	--neutral-100: #f4f4f6;
+	--neutral-200: #e4e4e8;
+	--neutral-300: #d2d2d8;
+	--neutral-400: #a4a4ad;
+	--neutral-500: #76767f;
+	--neutral-600: #5e5e68;
+	--neutral-800: #26262a;
+	--neutral-950: #0b0b0d;
+
+	/* base */
+	--bg: #f6f6f8;
+	--bg-subtle: #efeff2;
+	--surface: #ffffff;
+	--surface-tint: #fafafb;
+	/* The fill of a form field: the page colour in light, a raised surface in
+     dark. One theme-aware token, so a wrapper's single `bg-transparent`
+     clears it in both themes. A `dark:` fill beside the light one would
+     survive that override and paint a square box inside rounded frames. */
+	--field: var(--surface);
+	--border: #e4e4e8;
+	--border-strong: #d2d2d8;
+	--table-divider: #ececf0;
+	--fg: #0b0b0d;
+	/* both pass AA for body text on white, the sidebar and a muted fill:
+	   muted 6.4 / 5.9 / 5.6:1, faint 5.3 / 4.9 / 4.6:1 */
+	--fg-muted: #5e5e68;
+	--fg-faint: #6b6b74;
+
+	/* accent: violet, for primary actions, focus, selection and small marks */
+	--brand: var(--violet);
+	--brand-light: var(--violet-lo);
+	--brand-hover: var(--violet-lo);
+	--brand-press: var(--violet-edge);
+	--brand-soft: #f3effe;
+	--brand-border: var(--violet-edge);
+	--brand-fg: #ffffff;
+	--brand-icon: var(--violet-lo);
+	--brand-accent: #8b8b95;
+	/* violet as text (links, the soft badge): the fill violet is too light
+	   for text on a dark surface, so text takes the deeper or the paler one.
+	   7.1:1 on white; lilac is 10:1 on the dark surface. */
+	--link: var(--violet-lo);
+	--link-hover: var(--violet-edge);
+
+	/* status: the studio's ok / warn / bad, darkened to pass AA on white */
+	--danger: #b93d33;
+	--danger-fg: #ffffff;
+	--danger-soft: #fdf1f0;
+	--danger-border: #8f2a22;
+	--warning: #8f6210;
+	--warning-fg: #ffffff;
+	--warning-soft: #fcf6ea;
+	--success: #1a7f52;
+	--success-fg: #ffffff;
+	--success-soft: #edf8f2;
+	/* in progress (deploying, queued): the brand's own violet */
+	--info: var(--violet-lo);
+	--info-fg: #ffffff;
+	--info-soft: #f3effe;
+
+	/* the studio's status colours as they are on its black field, for the
+	   few surfaces that stay dark in both themes (tooltips) */
+	--ok: #7fd6a8;
+	--warn: #e6b566;
+	--bad: #ef7d73;
+
+	/* terminal, logs and build output follow the theme */
+	--terminal-bg: #fafafb;
+	--terminal-fg: #16161a;
+	/* the well's quieter text (timestamps, levels, keys) as solid greys, so
+	   it passes AA on plain rows and on the tinted error and warn rows:
+	   muted 7.8 / 6.0:1, faint 6.1 / 4.8:1 */
+	--terminal-muted: #4f4f58;
+	--terminal-faint: #5e5e68;
+	--terminal-dot: #d2d2d8;
+	/* a search match in a log, a terminal or an editor: the studio's warn */
+	--mark: rgb(230 181 102 / 0.5);
+
+	/* Floating surfaces (menus, selects, popovers, the command menu, dialogs,
+	   toasts) are the surface colour behind one hairline; a row under the
+	   pointer or the keyboard takes --accent. A tooltip is the studio's dark
+	   chip in both themes. */
+	--popover-border: var(--border);
+	--tooltip: #1c1c1e;
+	--tooltip-fg: #ffffff;
+	--tooltip-border: #1c1c1e;
+
+	/* Auth quote panels keep their dark backdrop in both themes: the studio's
+	   black field with its violet halo rising from the bottom. */
+	--auth-panel: #000000;
+	--auth-panel-foreground: #ffffff;
+	--gradient-auth-panel: radial-gradient(
+		120% 70% at 50% 110%,
+		rgb(76 29 149 / 0.95) 0%,
+		rgb(30 11 69 / 0.8) 45%,
+		rgb(0 0 0 / 0) 80%
+	);
+
+	/* the studio's violet button face, the same in both themes */
+	--gradient-primary: linear-gradient(
+		180deg,
+		var(--violet-hi) 0%,
+		var(--violet-lo) 100%
+	);
+	--gradient-primary-hover: var(--gradient-primary);
+	--gradient-destructive: linear-gradient(180deg, #c8463c 0%, #a1322a 100%);
+	--gradient-surface: linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%);
+	--gradient-surface-hover: linear-gradient(180deg, #ffffff 0%, #efeff2 100%);
+	--gradient-secondary: var(--gradient-surface);
+	--gradient-secondary-hover: var(--gradient-surface-hover);
+	--gradient-title-em: linear-gradient(180deg, #a4a4ad 0%, #76767f 100%);
+	--gradient-pill: linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%);
+	--gradient-panel: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+	--gradient-panel-highlight: var(--gradient-panel);
+	/* Panara Cloud: no double borders anywhere (owner), so the glow line, the
+	   corner marks and the hatching are off. */
+	--border-double: var(--border);
+	--border-double-glow: transparent;
+	--corner-mark: transparent;
+	--corner-mark-size: 13px;
+	--hatch-line: transparent;
+	--glass-fill: rgb(11 11 13 / 0.05);
+	--glass-fill-soft: rgb(11 11 13 / 0.02);
+	--gradient-glass: linear-gradient(
+		to top,
+		rgb(255 255 255 / 0) 0%,
+		rgb(255 255 255 / 0.24) 100%
+	);
+	--gradient-bevel: linear-gradient(
+		to bottom,
+		rgb(153 153 153 / 0) 5%,
+		rgb(255 255 255 / 0.24) 20%,
+		rgb(153 153 153 / 0.24) 45%,
+		rgb(255 255 255 / 0) 100%
+	);
+
+	/* Shape. The studio's site uses 12 / 20 / 24 / 32 and pills. A dense tool
+	   keeps the pills (buttons, badges, filters) and the 12 (fields) but
+	   draws its panels at 16 and its dialogs at 20: a 24px corner on a table
+	   eats the first row's padding and reads as a marketing card. */
+	--radius-chip: 6px; /* checkbox, kbd, small chips */
+	--radius-control-sm: 10px; /* small tiles and menu rows */
+	--radius-control: 12px; /* inputs, selects, icon tiles */
+	--radius-card: 16px; /* tables, panels, popovers */
+	--radius-frame: 20px; /* dialogs, terminal */
+	--radius-pill: 999px; /* buttons, badges, pill tabs */
+	--radius: var(--radius-control);
+
+	/* elevation */
+	--shadow-xs: 0 1px 2px rgb(11 11 13 / 0.05);
+	/* the control bevel: inner highlights, a soft drop, one hairline ring */
+	--shadow-glass:
+		inset 0 -12px 16px 0 rgb(255 255 255 / 0.06),
+		inset 0 4px 16px 0 rgb(255 255 255 / 0.16),
+		inset 0 0.75px 0.25px 0 rgb(255 255 255 / 0.12),
+		inset 0 0.25px 0.25px 0 rgb(255 255 255 / 0.32),
+		0 1px 2px 0 rgb(11 11 13 / 0.05);
+	/* the violet button: the studio's inner light and a small glow under it */
+	--shadow-glass-accent:
+		inset 0 -12px 16px 0 rgb(255 255 255 / 0.06),
+		inset 0 4px 16px 0 rgb(255 255 255 / 0.16),
+		inset 0 0.75px 0.25px 0 rgb(255 255 255 / 0.12),
+		inset 0 0.25px 0.25px 0 rgb(255 255 255 / 0.32),
+		0 6px 16px -8px rgb(var(--glow) / 0.45);
+	--shadow-glass-soft:
+		inset 0 -12px 16px 0 rgb(255 255 255 / 0.06),
+		inset 0 4px 16px 0 rgb(255 255 255 / 0.16),
+		inset 0 0.75px 0.25px 0 rgb(255 255 255 / 0.12),
+		inset 0 0.25px 0.25px 0 rgb(255 255 255 / 0.32),
+		0 0 0 1px rgb(11 11 13 / 0.06);
+	--shadow-glass-flat:
+		inset 0 -12px 16px 0 rgb(255 255 255 / 0.06),
+		inset 0 4px 16px 0 rgb(255 255 255 / 0.16),
+		inset 0 0.75px 0.25px 0 rgb(255 255 255 / 0.12),
+		inset 0 0.25px 0.25px 0 rgb(255 255 255 / 0.32);
+	--shadow-control: var(--shadow-glass);
+	--shadow-control-accent: var(--shadow-glass-accent);
+	--shadow-card: 0 1px 2px rgb(11 11 13 / 0.04);
+	--shadow-panel: 0 0 0 1px var(--border);
+	--shadow-tile:
+		inset 0 1px 0 0 rgb(255 255 255 / 0.5), 0 2px 4px -1px rgb(0 0 0 / 0.05);
+	--shadow-float:
+		0 1px 2px rgb(11 11 13 / 0.04), 0 12px 32px -8px rgb(11 11 13 / 0.12);
+	--shadow-lifted:
+		0 2px 4px rgb(11 11 13 / 0.04), 0 24px 48px -12px rgb(11 11 13 / 0.18);
+	/* a dialog: lifted, with the studio's faint violet light around it */
+	--shadow-dialog:
+		0 2px 4px rgb(11 11 13 / 0.04), 0 24px 48px -12px rgb(11 11 13 / 0.2),
+		0 0 64px rgb(var(--glow) / 0.06);
+
+	/* spacing / sizing */
+	--section-y: 80px;
+	--section-y-mobile: 64px;
+	--card-padding: 24px;
+	--cell-padding: 24px;
+	--column-max: 1120px;
+	--control-h-sm: 32px;
+	--control-h: 36px;
+	--control-h-lg: 40px;
+	--row-h: 40px;
+
+	/* Motion: the studio's calm ease. Hovers still answer at once. */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--dur-control: 160ms;
+	--dur-press: 200ms;
+	--ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+	--dur-popover: 260ms;
+
+	/* ── shadcn semantic aliases ── */
+	--background: var(--bg);
+	--background-subtle: var(--bg-subtle);
+	--foreground: var(--fg);
+	--card: var(--surface);
+	--card-foreground: var(--fg);
+	--popover: var(--surface);
+	--popover-foreground: var(--fg);
+	--primary: var(--brand);
+	--primary-hover: var(--brand-hover);
+	--primary-soft: var(--brand-soft);
+	--primary-border: var(--brand-border);
+	--primary-icon: var(--brand-icon);
+	--primary-foreground: var(--brand-fg);
+	--secondary: var(--surface);
+	--secondary-foreground: var(--fg);
+	--secondary-border: var(--border-strong);
+	--muted: var(--bg-subtle);
+	--muted-foreground: var(--fg-muted);
+	--faint-foreground: var(--fg-faint);
+	--accent: var(--bg-subtle);
+	--accent-foreground: var(--fg);
+	/* a selected row: a faint violet light, as the sidebar's open row */
+	--selected: rgb(var(--glow) / 0.06);
+	--destructive: var(--danger);
+	--destructive-foreground: var(--danger-fg);
+	--destructive-soft: var(--danger-soft);
+	--destructive-border: var(--danger-border);
+	--warning-foreground: var(--warning-fg);
+	--success-foreground: var(--success-fg);
+	--info-foreground: var(--info-fg);
+	--input: var(--border-strong);
+	--ring: var(--violet);
+
+	/* Categories in a chart (a pie, stacked bars): the violets, then cool
+	   greys. Each is at least 3:1 on the page and on a panel, so a slice
+	   reads without its legend. Lines over time are ink (MetricChart). */
+	--chart-1: var(--violet);
+	--chart-2: #3f3f46;
+	--chart-3: #9d7bf0;
+	--chart-4: #8e8e97;
+	--chart-5: #5e5e68;
+
+	--sidebar: var(--bg);
+	--sidebar-foreground: var(--fg);
+	--sidebar-primary: var(--brand);
+	--sidebar-primary-foreground: var(--brand-fg);
+	--sidebar-accent: var(--glass-fill);
+	--sidebar-accent-foreground: var(--fg);
+	/* the open row: a faint violet light, the one tint in the sidebar */
+	--sidebar-active: rgb(var(--glow) / 0.09);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--violet);
+}
+
+/* The studio's own look: a black field with violet light. */
+.dark {
+	--terminal-bg: #0b0b0c;
+	--terminal-fg: #ededf0;
+	/* muted 8.8 / 6.1:1, faint 6.7 / 4.8:1 (plain / selected warn row) */
+	--terminal-muted: #adadb6;
+	--terminal-faint: #96969f;
+	--terminal-dot: #35353a;
+	--bg: #000000;
+	--bg-subtle: #141415;
+	--surface: #141415;
+	--surface-tint: #1c1c1e;
+	--field: #0e0e0f;
+	--border: #262629;
+	--border-strong: #35353a;
+	--table-divider: #1c1c1e;
+	--fg: #ffffff;
+	--fg-muted: #adadb6;
+	--fg-faint: #8c8c94;
+
+	--brand: var(--violet-hi);
+	--brand-light: var(--lilac);
+	--brand-hover: var(--violet);
+	--brand-press: var(--violet-lo);
+	--brand-soft: rgb(var(--glow) / 0.16);
+	--brand-border: var(--violet-edge);
+	--brand-fg: #ffffff;
+	--brand-icon: var(--lilac);
+	--brand-accent: #8c8c94;
+	--link: var(--lilac);
+	--link-hover: #ddd6fe;
+
+	--danger: #ef7d73;
+	--danger-fg: #ffffff;
+	--danger-soft: rgb(239 125 115 / 0.1);
+	--danger-border: #6b2a24;
+	--warning: #e6b566;
+	--warning-fg: #0b0b0d;
+	--warning-soft: rgb(230 181 102 / 0.1);
+	--success: #7fd6a8;
+	--success-fg: #0b0b0d;
+	--success-soft: rgb(127 214 168 / 0.1);
+	--info: var(--lilac);
+	--info-fg: #0b0b0d;
+	--info-soft: rgb(var(--glow) / 0.16);
+
+	--gradient-destructive: linear-gradient(180deg, #c8463c 0%, #a1322a 100%);
+	--gradient-surface: linear-gradient(180deg, #1f1f22 0%, #1a1a1c 100%);
+	--gradient-surface-hover: linear-gradient(180deg, #26262a 0%, #1f1f22 100%);
+	--gradient-title-em: linear-gradient(180deg, #adadb6 0%, #8c8c94 100%);
+	--gradient-pill: linear-gradient(180deg, #1c1c1e 0%, #141415 100%);
+	--gradient-panel: linear-gradient(180deg, #141415 0%, #141415 100%);
+	--border-double: var(--border);
+	--glass-fill: rgb(255 255 255 / 0.05);
+	--glass-fill-soft: rgb(255 255 255 / 0.02);
+	--gradient-glass: linear-gradient(
+		to top,
+		rgb(255 255 255 / 0) 0%,
+		rgb(255 255 255 / 0.06) 100%
+	);
+	--gradient-bevel: linear-gradient(
+		to bottom,
+		rgb(255 255 255 / 0) 5%,
+		rgb(255 255 255 / 0.07) 20%,
+		rgb(255 255 255 / 0.05) 45%,
+		rgb(255 255 255 / 0) 100%
+	);
+
+	--shadow-xs: 0 1px 2px rgb(0 0 0 / 0.5);
+	--shadow-glass:
+		inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+	--shadow-glass-accent:
+		inset 0 -12px 16px rgb(255 255 255 / 0.06),
+		inset 0 4px 16px rgb(255 255 255 / 0.16),
+		inset 0 0.75px 0.25px rgb(255 255 255 / 0.12),
+		inset 0 0.25px 0.25px rgb(255 255 255 / 0.32),
+		0 8px 20px -10px rgb(var(--glow) / 0.7);
+	--shadow-glass-soft:
+		inset 0 1px 0 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.08);
+	--shadow-glass-flat:
+		inset 0 -12px 16px 0 rgb(255 255 255 / 0.06),
+		inset 0 4px 16px 0 rgb(255 255 255 / 0.16),
+		inset 0 0.75px 0.25px 0 rgb(255 255 255 / 0.12),
+		inset 0 0.25px 0.25px 0 rgb(255 255 255 / 0.32);
+	--shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
+	--shadow-panel: 0 0 0 1px var(--border);
+	--shadow-tile:
+		inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 2px 4px -1px rgb(0 0 0 / 0.4);
+	--shadow-float:
+		0 0 0 1px rgb(255 255 255 / 0.02), 0 16px 40px -8px rgb(0 0 0 / 0.8);
+	--shadow-lifted:
+		0 0 0 1px rgb(255 255 255 / 0.02), 0 24px 64px -12px rgb(0 0 0 / 0.9);
+	/* the studio's dialog: a deep drop and a violet halo */
+	--shadow-dialog:
+		0 40px 120px rgb(0 0 0 / 0.8), 0 0 80px rgb(var(--glow) / 0.18);
+
+	--input: var(--border-strong);
+	--ring: var(--lilac);
+
+	/* On the black field the surface (#141415) is also the colour of a
+	   panel, a dialog and a menu, so a fill inside one of them (a chip, a
+	   track, a skeleton) is the studio's elevated grey, and the row under the
+	   pointer is a white light that shows on any of them. */
+	--muted: #1c1c1e;
+	--accent: rgb(255 255 255 / 0.07);
+	--selected: rgb(var(--glow) / 0.16);
+	--popover-border: var(--border-strong);
+	--tooltip-border: var(--border-strong);
+	--mark: rgb(230 181 102 / 0.32);
+
+	--chart-1: var(--violet-hi);
+	--chart-2: #ededf0;
+	--chart-3: var(--lilac);
+	--chart-4: #6e6e78;
+	--chart-5: #adadb6;
+
+	--sidebar: var(--bg);
+	--sidebar-active: rgb(var(--glow) / 0.2);
+	--sidebar-ring: var(--lilac);
+}
+
+/* ───────────────────────── tailwind theme ───────────────────────── */
+
+@theme inline {
+	/* fonts (faces and variables in app/fonts.css) */
+	--font-sans:
+		var(--font-geist-sans), "Bricolage Grotesque", ui-sans-serif, system-ui,
+		sans-serif;
+	--font-mono:
+		var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular,
+		monospace;
+	--font-serif:
+		var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+	--font-heading: var(--font-sans);
+
+	/* colors */
+	--color-background: var(--background);
+	--color-background-subtle: var(--background-subtle);
+	--color-foreground: var(--foreground);
+	--color-surface: var(--surface);
+	--color-field: var(--field);
+	--color-surface-tint: var(--surface-tint);
+	--color-glass: var(--glass-fill);
+	--color-glass-soft: var(--glass-fill-soft);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover-border: var(--popover-border);
+	--color-tooltip: var(--tooltip);
+	--color-tooltip-foreground: var(--tooltip-fg);
+	--color-tooltip-border: var(--tooltip-border);
+	--color-link: var(--link);
+	--color-link-hover: var(--link-hover);
+	--color-mark: var(--mark);
+	--color-ok: var(--ok);
+	--color-warn: var(--warn);
+	--color-bad: var(--bad);
+	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-soft: var(--primary-soft);
+	--color-primary-border: var(--primary-border);
+	--color-primary-icon: var(--primary-icon);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary-border: var(--secondary-border);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-faint-foreground: var(--faint-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-selected: var(--selected);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-destructive-soft: var(--destructive-soft);
+	--color-destructive-border: var(--destructive-border);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-warning-soft: var(--warning-soft);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-success-soft: var(--success-soft);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-info-soft: var(--info-soft);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-table-divider: var(--table-divider);
+	--color-border-double: var(--border-double);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-terminal: var(--terminal-bg);
+	--color-terminal-foreground: var(--terminal-fg);
+	--color-terminal-muted: var(--terminal-muted);
+	--color-terminal-faint: var(--terminal-faint);
+	--color-terminal-dot: var(--terminal-dot);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-active: var(--sidebar-active);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	/* radii: 4 / 6 / 8 / 10 / 14 / 20 / 999 */
+	--radius-xs: 4px;
+	--radius-sm: var(--radius-chip);
+	--radius-md: var(--radius-control-sm);
+	--radius-lg: var(--radius-control);
+	--radius-xl: var(--radius-card);
+	--radius-2xl: var(--radius-frame);
+	--radius-3xl: 24px;
+	--radius-4xl: var(--radius-pill);
+
+	/* shadows: the four tiny ones; shadcn's default scale maps onto them */
+	--shadow-2xs: var(--shadow-xs);
+	--shadow-xs: var(--shadow-xs);
+	--shadow-sm: var(--shadow-card);
+	--shadow-md: var(--shadow-float);
+	--shadow-lg: var(--shadow-lifted);
+	--shadow-xl: var(--shadow-lifted);
+	--shadow-2xl: var(--shadow-lifted);
+	--shadow-card: var(--shadow-card);
+	--shadow-glass: var(--shadow-glass);
+	--shadow-glass-accent: var(--shadow-glass-accent);
+	--shadow-glass-soft: var(--shadow-glass-soft);
+	--shadow-glass-flat: var(--shadow-glass-flat);
+	--shadow-control: var(--shadow-control);
+	--shadow-control-accent: var(--shadow-control-accent);
+	--shadow-tile: var(--shadow-tile);
+	--shadow-float: var(--shadow-float);
+	--shadow-lifted: var(--shadow-lifted);
+	--shadow-dialog: var(--shadow-dialog);
+	--shadow-panel: var(--shadow-panel);
+
+	/* type roles */
+	--text-display-lg: 4rem;
+	--text-display-lg--line-height: 1.02;
+	--text-display-lg--letter-spacing: -0.035em;
+	--text-display-lg--font-weight: 500;
+	--text-display: 3.5rem;
+	--text-display--line-height: 1.05;
+	--text-display--letter-spacing: -0.03em;
+	--text-display--font-weight: 500;
+	--text-h1: 2.75rem;
+	--text-h1--line-height: 1.1;
+	--text-h1--letter-spacing: -0.025em;
+	--text-h1--font-weight: 500;
+	--text-h2: 2rem;
+	--text-h2--line-height: 1.15;
+	--text-h2--letter-spacing: -0.02em;
+	--text-h2--font-weight: 500;
+	--text-h3: 1.375rem;
+	--text-h3--line-height: 1.25;
+	--text-h3--letter-spacing: -0.01em;
+	--text-h3--font-weight: 500;
+	--text-h4: 1.0625rem;
+	--text-h4--line-height: 1.35;
+	--text-h4--letter-spacing: -0.005em;
+	--text-h4--font-weight: 600;
+	--text-body-lg: 1.125rem;
+	--text-body-lg--line-height: 1.6;
+	--text-body: 1rem;
+	--text-body--line-height: 1.6;
+	--text-small: 0.875rem;
+	--text-small--line-height: 1.5;
+	--text-caption: 0.8125rem;
+	--text-caption--line-height: 1.4;
+	--text-caption--font-weight: 500;
+	--text-mono: 0.875rem;
+	--text-mono--line-height: 1.5;
+
+	/* sizing */
+	--spacing-control-sm: var(--control-h-sm);
+	--spacing-control: var(--control-h);
+	--spacing-control-lg: var(--control-h-lg);
+	--spacing-row: var(--row-h);
+	--container-column: var(--column-max);
+
+	/* motion */
+	--ease-out: var(--ease-out);
+	--ease-press: var(--ease-press);
+	--ease-in-out: var(--ease-out);
+	--default-transition-duration: var(--dur-control);
+	--default-transition-timing-function: var(--ease-out);
+	/* logo marquee: two identical sets in a w-max track, loop at -50% */
+	--animate-marquee: marquee 48s linear infinite;
+
+	@keyframes marquee {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	--animate-infinite-ribbon: infinite-ribbon var(--ribbon-duration) linear
+		infinite;
+	--animate-infinite-ribbon-reverse: infinite-ribbon-reverse
+		var(--ribbon-duration) linear infinite;
+
+	@keyframes infinite-ribbon {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+	@keyframes infinite-ribbon-reverse {
+		from {
+			transform: translateX(-50%);
+		}
+		to {
+			transform: translateX(0);
+		}
+	}
+}
+
+/* ───────────────────────── base ───────────────────────── */
+
+@layer base {
+	* {
+		@apply border-border outline-ring;
+	}
+	html {
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+		@apply font-sans;
+	}
+	body {
+		@apply bg-background text-body text-foreground;
+	}
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
+	/* The studio sets its display type at 500 with tight tracking. */
+	h1,
+	h2,
+	h3 {
+		@apply font-medium text-balance;
+	}
+	h4 {
+		@apply font-semibold text-balance;
+	}
+	h1 {
+		@apply text-h1 max-md:text-[2rem];
+	}
+	h2 {
+		@apply text-h2 max-md:text-[1.625rem];
+	}
+	h3 {
+		@apply text-h3;
+	}
+	h4 {
+		@apply text-h4;
+	}
+
+	/* the one accent phrase per heading: same face, secondary-button sheen
+     so it reads as the lighter twin of the ink title gradient */
+	h1 em,
+	h2 em,
+	h3 em,
+	.display em {
+		@apply font-sans not-italic;
+		background-image: var(--gradient-title-em);
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+		text-decoration: none;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	/* parent .title-gradient already clips its own fill. Restate the em
+     gradient so the phrase does not inherit the ink clip. */
+	.title-gradient em {
+		background-image: var(--gradient-title-em);
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	code,
+	kbd,
+	pre,
+	samp {
+		@apply font-mono text-mono;
+	}
+
+	a {
+		@apply transition-colors;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+	::selection {
+		background: rgb(var(--glow) / 0.35);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
+}
+
+/* ───────────────────────── patterns ───────────────────────── */
+
+/* double border: a 10% line with a 1px white line underneath, one side at a time */
+@utility border-double-t {
+	border-top: 1px solid var(--border-double);
+	box-shadow: 0 -1px var(--border-double-glow);
+}
+@utility border-double-b {
+	border-bottom: 1px solid var(--border-double);
+	box-shadow: 0 1px var(--border-double-glow);
+}
+@utility border-double-l {
+	border-left: 1px solid var(--border-double);
+	box-shadow: -1px 0 var(--border-double-glow);
+}
+@utility border-double-r {
+	border-right: 1px solid var(--border-double);
+	box-shadow: 1px 0 var(--border-double-glow);
+}
+
+/* corner marks: hairline arms (--corner-mark, --corner-mark-size) centred on
+   each point where two frame rules cross, drawn only along rules that are
+   there, so a crossing reads as a +, a T or an L depending on what meets.
+   A box paints its marks from one pseudo-element as background layers, so
+   it has to be positioned. A mark sits on the 1px rule along that edge,
+   whether it's the box's own border or the rails' / a neighbour's border
+   just outside: both centre 0.5px past the padding edge, so one offset fits
+   every case. Each box only draws the arms that run along its own edges;
+   neighbours' arms add up to the full shape.
+
+   corners: a box with neighbours (a grid cell). An L at each corner, one arm
+   along each of the box's two edges, pointing into the box.
+   corners-t / corners-b: a box spanning the column, marking where its top /
+   bottom rule meets the rails. The rail arm runs through, above and below;
+   the rule arm points inward, since nothing continues past the rail. */
+@utility corners {
+	&::after {
+		content: "";
+		pointer-events: none;
+		position: absolute;
+		inset: calc((var(--corner-mark-size) + 1px) / -2);
+		/* --bleed-r: how far the box runs past the line on its right (the grid
+       bleeds 1px under the right rail), so the marks stay on that line */
+		right: calc(var(--bleed-r, 0px) - (var(--corner-mark-size) + 1px) / 2);
+		/* the crossing, measured in from the pseudo-element's edge */
+		--arm: calc((var(--corner-mark-size) - 1px) / 2);
+		/* one arm: the crossing pixel plus half a mark */
+		--len: calc((var(--corner-mark-size) + 1px) / 2);
+		--ink: linear-gradient(var(--corner-mark), var(--corner-mark));
+		/* two layers per corner, the vertical arm then the horizontal one:
+       top left, top right, bottom left, bottom right */
+		background-image:
+			var(--ink), var(--ink), var(--ink), var(--ink), var(--ink), var(--ink),
+			var(--ink), var(--ink);
+		background-size:
+			1px var(--len),
+			var(--len) 1px,
+			1px var(--len),
+			var(--len) 1px,
+			1px var(--len),
+			var(--len) 1px,
+			1px var(--len),
+			var(--len) 1px;
+		background-position:
+			left var(--arm) top var(--arm),
+			left var(--arm) top var(--arm),
+			right var(--arm) top var(--arm),
+			right var(--arm) top var(--arm),
+			left var(--arm) bottom var(--arm),
+			left var(--arm) bottom var(--arm),
+			right var(--arm) bottom var(--arm),
+			right var(--arm) bottom var(--arm);
+		background-repeat: no-repeat;
+	}
+}
+@utility corners-t {
+	&::before {
+		content: "";
+		pointer-events: none;
+		position: absolute;
+		inset: calc((var(--corner-mark-size) + 1px) / -2);
+		right: calc(var(--bleed-r, 0px) - (var(--corner-mark-size) + 1px) / 2);
+		bottom: auto;
+		height: var(--corner-mark-size);
+		--arm: calc((var(--corner-mark-size) - 1px) / 2);
+		--len: calc((var(--corner-mark-size) + 1px) / 2);
+		--ink: linear-gradient(var(--corner-mark), var(--corner-mark));
+		/* per corner: the full rail arm, then the inward rule arm */
+		background-image: var(--ink), var(--ink), var(--ink), var(--ink);
+		background-size:
+			1px var(--corner-mark-size),
+			var(--len) 1px,
+			1px var(--corner-mark-size),
+			var(--len) 1px;
+		background-position:
+			left var(--arm) top 0,
+			left var(--arm) top var(--arm),
+			right var(--arm) top 0,
+			right var(--arm) top var(--arm);
+		background-repeat: no-repeat;
+	}
+}
+@utility corners-b {
+	&::after {
+		content: "";
+		pointer-events: none;
+		position: absolute;
+		inset: calc((var(--corner-mark-size) + 1px) / -2);
+		right: calc(var(--bleed-r, 0px) - (var(--corner-mark-size) + 1px) / 2);
+		top: auto;
+		height: var(--corner-mark-size);
+		--arm: calc((var(--corner-mark-size) - 1px) / 2);
+		--len: calc((var(--corner-mark-size) + 1px) / 2);
+		--ink: linear-gradient(var(--corner-mark), var(--corner-mark));
+		/* per corner: the full rail arm, then the inward rule arm */
+		background-image: var(--ink), var(--ink), var(--ink), var(--ink);
+		background-size:
+			1px var(--corner-mark-size),
+			var(--len) 1px,
+			1px var(--corner-mark-size),
+			var(--len) 1px;
+		background-position:
+			left var(--arm) bottom 0,
+			left var(--arm) bottom var(--arm),
+			right var(--arm) bottom 0,
+			right var(--arm) bottom var(--arm);
+		background-repeat: no-repeat;
+	}
+}
+
+@layer components {
+	/* bounded column with the two rails (double borders, as in the reference) */
+	.rails {
+		@apply mx-auto w-full max-w-column bg-background border-double-l border-double-r;
+		/* each border-double-* sets box-shadow; restate so both rails keep their glow */
+		box-shadow:
+			-1px 0 var(--border-double-glow),
+			1px 0 var(--border-double-glow);
+	}
+	/* a band of the column, closed by a rule with a corner mark at each end */
+	.section {
+		@apply corners-b relative py-20 border-double-b max-md:py-16;
+	}
+	.display {
+		@apply text-display max-md:text-[2.5rem] max-md:leading-[1.08];
+	}
+	.display-lg {
+		@apply text-display-lg max-md:text-[2.5rem] max-md:leading-[1.08];
+	}
+	/* section eyebrow: white gradient capsule, hairline border, tinted icon */
+	.pill {
+		@apply relative inline-flex h-7 items-center gap-1.5 overflow-hidden rounded-full border border-transparent bg-glass-soft bg-(image:--gradient-glass) px-3 text-[13px] font-medium whitespace-nowrap text-foreground shadow-glass-soft backdrop-blur-[2px] [&_svg]:size-3.5 [&_svg]:text-primary-icon;
+	}
+	/* 40px rounded tile that holds a feature icon */
+	.icon-tile {
+		@apply inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface/50 text-primary shadow-tile dark:bg-surface [&_svg]:size-[18px];
+	}
+	/* card frame: the 18px outer shell. 10% line, 1px white glow outside, 8px gutter, blur. */
+	.frame {
+		/* Panara Cloud: no outer shell around panels (owner), so a frame is just a wrapper. */
+		@apply min-w-0;
+	}
+	/* card panel: the 14px inner surface. Ink-cast gradient + hairline ring. */
+	/* Panara Cloud: a data surface is one hairline on the page, no drop shadow
+	   and no gradient, so a table or log reads as part of the page. */
+	.panel {
+		@apply rounded-xl border border-border bg-surface p-6;
+	}
+	/* section title: graphite-to-ink gradient fill */
+	.title-gradient {
+		background: linear-gradient(#26262a, #0b0b0d);
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	.dark .title-gradient {
+		background: linear-gradient(#ffffff, #adadb6);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
+	.terminal {
+		@apply rounded-2xl border border-border bg-terminal p-4 font-mono text-mono text-terminal-foreground;
+	}
+	/* 1px cells, each closed on the bottom and right, with a corner mark at
+     every crossing. The grid runs 1px into the right rail, and 1px into the
+     section's bottom rule when it ends the section, so the outer cells'
+     borders land on the frame lines instead of doubling them. The opaque
+     cell background keeps the 10% border from stacking on the line below. */
+	.grid-cells {
+		position: relative;
+		margin-right: -1px;
+		--bleed-r: 1px;
+	}
+	.section > .grid-cells:last-child {
+		margin-bottom: -1px;
+	}
+	.grid-cells > * {
+		@apply corners relative min-w-0 bg-background p-6 border-double-b border-double-r;
+		/* a cell's own right border is the line, so its marks need no shift */
+		--bleed-r: 0px;
+		box-shadow:
+			0 1px var(--border-double-glow),
+			1px 0 var(--border-double-glow);
+	}
+	/* the gutters either side of the column: 1px hatching at 45°, 8px apart */
+	.hatch {
+		background-image: repeating-linear-gradient(
+			-45deg,
+			var(--hatch-line) 0 1px,
+			transparent 1px 8px
+		);
+	}
+	/* 8px dot grid, the background texture inside the column */
+	.dotgrid {
+		background-image: radial-gradient(
+			var(--border-strong) 1px,
+			transparent 1px
+		);
+		background-size: 8px 8px;
+		opacity: 0.5;
+	}
+}
+
+/* Paired cards: the frame is the grid item and must stretch. The panel then
+   grows with a 0% flex basis so it covers the cell instead of hugging copy. */
+.surface-shell {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+}
+
+.surface-shell > .panel {
+	flex: 1 1 0%;
+	min-height: 0;
+}
+
+/* ───────────────────────── Panara Cloud app layer ─────────────────────────
+   Not part of opensend's kit: sizes and helpers the dashboard screens rely on
+   (page widths, terminals, code editors, log viewers), restated on the
+   opensend tokens. */
+
+@theme {
+	--breakpoint-3xl: 1920px;
+
+	--container-2xl: 40rem;
+	--container-8xl: 85rem;
+	--container-9xl: 95rem;
+	--container-10xl: 105rem;
+}
+
+@utility container {
+	margin-inline: auto;
+	padding-inline: 2rem;
+	@media (width >= --theme(--breakpoint-3xl)) {
+		max-width: none;
+	}
+	@media (width >= 87.5rem) {
+		max-width: 87.5rem;
+	}
+}
+
+:root {
+	--terminal-paste: rgb(0 0 0 / 0.2);
+	/* the dim behind a dialog, a sheet or the command menu */
+	--overlay: rgb(11 11 13 / 0.4);
+	/* ANSI colours in logs and the terminal (lib/terminal-theme.ts mirrors
+	   them for xterm): the studio's status colours, darkened until each is
+	   at least 4.5:1 on the light well (#fafafb). White prints grey and
+	   bright white prints ink, so neither disappears on a white field. */
+	--ansi-black: #26262a;
+	--ansi-red: #b93d33;
+	--ansi-green: #1a7f52;
+	--ansi-yellow: #8f6210;
+	--ansi-blue: #2f5fc4;
+	--ansi-magenta: #6d28d9;
+	--ansi-cyan: #0f7383;
+	--ansi-white: #6b6b74;
+	--ansi-bright-black: #5e5e68;
+	--ansi-bright-red: #9b2c23;
+	--ansi-bright-green: #166b45;
+	--ansi-bright-yellow: #7a5208;
+	--ansi-bright-blue: #234ea8;
+	--ansi-bright-magenta: #5b21b6;
+	--ansi-bright-cyan: #0b5f6c;
+	--ansi-bright-white: #0b0b0d;
+}
+.dark {
+	--terminal-paste: rgb(255 255 255 / 0.2);
+	--overlay: rgb(0 0 0 / 0.62);
+	/* the studio's status colours lead; the rest are toned to sit with them,
+	   each at least 5.9:1 on the dark well (#0b0b0c) */
+	--ansi-black: #8c8c94;
+	--ansi-red: #ef7d73;
+	--ansi-green: #7fd6a8;
+	--ansi-yellow: #e6b566;
+	--ansi-blue: #8fb3f5;
+	--ansi-magenta: #c4b5fd;
+	--ansi-cyan: #7fd0dc;
+	--ansi-white: #ededf0;
+	--ansi-bright-black: #adadb6;
+	--ansi-bright-red: #f5a49c;
+	--ansi-bright-green: #a6e6c3;
+	--ansi-bright-yellow: #f0cd92;
+	--ansi-bright-blue: #b3cbf8;
+	--ansi-bright-magenta: #ddd6fe;
+	--ansi-bright-cyan: #a8e2ea;
+	--ansi-bright-white: #ffffff;
+}
+
+html {
+	scrollbar-gutter: stable;
+}
+
+body[data-scroll-locked] [data-slot="sidebar-inset"] {
+	overflow: hidden !important;
+}
+
+@utility no-scrollbar {
+	&::-webkit-scrollbar {
+		display: none;
+	}
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+@utility custom-logs-scrollbar {
+	scrollbar-width: thin;
+	scrollbar-color: var(--fg-faint) transparent;
+
+	&::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: color-mix(in oklab, var(--fg-muted) 30%, transparent);
+		border-radius: 20px;
+	}
+	&::-webkit-scrollbar-thumb:hover {
+		background-color: color-mix(in oklab, var(--fg-muted) 50%, transparent);
+	}
+}
+
+@layer utilities {
+	.xterm-viewport {
+		border-radius: 0.75rem !important;
+	}
+	.xterm .xterm-viewport {
+		overflow-y: auto !important;
+	}
+	.xterm .xterm-screen {
+		overflow: hidden;
+	}
+
+	/* CodeMirror */
+	.cm-editor {
+		@apply h-full w-full overflow-hidden rounded-lg border border-solid border-border outline-hidden;
+	}
+	.cm-editor .cm-scroller {
+		font-family: inherit;
+		line-height: inherit;
+	}
+	.cm-editor.cm-focused {
+		@apply outline-hidden;
+	}
+	/* search matches take the logs' mark; the current one the violet */
+	.cm-editor .cm-searchMatch {
+		background-color: var(--mark);
+		outline: none;
+	}
+	.cm-editor .cm-searchMatch.cm-searchMatch-selected {
+		background-color: rgb(var(--glow) / 0.35);
+	}
+	/* the find panel and the completion list, as the panel's own surfaces */
+	.cm-editor .cm-panels {
+		@apply border-border bg-card text-foreground;
+	}
+	.cm-editor .cm-panel.cm-search input,
+	.cm-editor .cm-panel.cm-search button {
+		@apply rounded-md border border-input bg-field bg-none text-foreground;
+	}
+	.cm-editor .cm-tooltip {
+		@apply overflow-hidden rounded-(--radius-control-sm) border border-popover-border bg-popover text-popover-foreground shadow-float;
+	}
+	.cm-editor .cm-tooltip-autocomplete > ul > li {
+		@apply px-2 py-0.5;
+	}
+	.cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+		@apply bg-accent text-foreground;
+	}
+	/* fix: placeholder bg */
+	.cm-editor .cm-activeLine:has(.cm-placeholder) {
+		background-color: transparent;
+	}
+	.compose-file-editor .cm-editor {
+		@apply min-h-100;
+	}
+
+	@keyframes heartbeat {
+		0% {
+			transform: scale(1);
+			opacity: 0.7;
+		}
+		25% {
+			transform: scale(1.1);
+			opacity: 1;
+		}
+		50% {
+			transform: scale(1);
+			opacity: 0.7;
+		}
+		75% {
+			transform: scale(1.1);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 0.7;
+		}
+	}
+	.animate-heartbeat {
+		animation: heartbeat 2.5s infinite;
+	}
+}
+
+/* xterm.js names its root `.terminal`, which is also opensend's terminal
+   panel class: keep the panel's frame off the emulator inside a well. */
+@layer components {
+	.xterm.terminal {
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		padding: 0;
+	}
+}
+
+.xterm-bg-257.xterm-fg-257 {
+	background-color: var(--terminal-paste) !important;
+	color: currentColor !important;
+}
+
+.cm-content,
+.cm-lineWrapping {
+	@apply font-mono;
+}
+
+/* The dashboard canvas. Light: the page is the white surface and the sidebar
+   keeps the cool tinted page colour. Dark: the studio's black field, with the
+   sidebar a step off black behind one hairline. Overlays are portaled out and
+   are not affected. */
+@layer components {
+	.app-canvas {
+		--background: var(--surface);
+		--sidebar: var(--bg);
+	}
+	.dark .app-canvas {
+		--background: var(--bg);
+		--sidebar: #0a0a0b;
+	}
+}
+
+/* Page and panel transitions used by the shell. */
+:root {
+	--duration-quick: 150ms;
+	--duration-fast: 250ms;
+	--duration-medium: 350ms;
+	--duration-slow: 400ms;
+	--ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--distance-base: 8px;
+	--blur-medium: 3px;
+	--panel-open-dur: 400ms;
+	--panel-close-dur: 350ms;
+	--panel-translate-x: 32px;
+	--panel-blur: 2px;
+	--panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer components {
+	.t-panel-slide-x {
+		transform: translateX(var(--panel-translate-x));
+		opacity: 0;
+		filter: blur(var(--panel-blur));
+		pointer-events: none;
+		transition:
+			transform var(--panel-close-dur) var(--panel-ease),
+			opacity var(--panel-close-dur) var(--panel-ease),
+			filter var(--panel-close-dur) var(--panel-ease);
+		will-change: transform, opacity, filter;
+	}
+	.t-panel-slide-x[data-open="true"] {
+		transform: translateX(0);
+		opacity: 1;
+		filter: blur(0);
+		pointer-events: auto;
+		transition:
+			transform var(--panel-open-dur) var(--panel-ease),
+			opacity var(--panel-open-dur) var(--panel-ease),
+			filter var(--panel-open-dur) var(--panel-ease);
+	}
+	.t-panel-track {
+		transition:
+			grid-template-columns var(--panel-open-dur) var(--panel-ease),
+			grid-template-rows var(--panel-open-dur) var(--panel-ease);
+	}
+	.t-page-enter {
+		animation: t-page-enter var(--duration-fast) var(--ease-smooth-out) both;
+	}
+	.t-page-enter[data-direction="back"] {
+		animation-name: t-page-enter-back;
+	}
+	@keyframes t-page-enter {
+		from {
+			opacity: 0;
+			transform: translateX(var(--distance-base));
+			filter: blur(var(--blur-medium));
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+			filter: blur(0);
+		}
+	}
+	@keyframes t-page-enter-back {
+		from {
+			opacity: 0;
+			transform: translateX(calc(var(--distance-base) * -1));
+			filter: blur(var(--blur-medium));
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+			filter: blur(0);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.t-panel-slide-x,
+		.t-panel-track {
+			transition: none !important;
+		}
+		.t-page-enter {
+			animation: none;
+		}
+	}
+}
+
+/* The loader's light (components/logo-loader.tsx): a band that crosses the
+   mark every few seconds and a halo that breathes, in the studio's slow ease.
+   Under reduced motion both stop where they rest: band on the mark, halo lit. */
+@layer components {
+	.logo-loader-sweep {
+		animation: logo-loader-sweep 2.8s var(--ease-out) infinite;
+	}
+	.logo-loader-halo {
+		animation: logo-loader-halo 2.8s ease-in-out infinite;
+	}
+	@keyframes logo-loader-sweep {
+		0% {
+			transform: translateX(-150px);
+		}
+		70%,
+		100% {
+			transform: translateX(110px);
+		}
+	}
+	@keyframes logo-loader-halo {
+		0%,
+		100% {
+			opacity: 0.55;
+		}
+		50% {
+			opacity: 1;
+		}
+	}
+}
