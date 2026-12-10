@@ -1,0 +1,21 @@
+**/node_modules
+**/.next
+**/target
+**/dist
+**/.env
+**/.env.*
+**/*.md
+!packages/backend/convex/**/*.md
+# The web build bundles the changelog for its What's new page.
+!CHANGELOG.md
+.git
+.gitignore
+.github
+.claude
+.vscode
+docs
+deploy
+apps/web/tests
+apps/web/test-results
+apps/web/playwright-report
+coverage

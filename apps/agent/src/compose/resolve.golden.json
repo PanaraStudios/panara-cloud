@@ -1,0 +1,18 @@
+{
+	"isolated-none": "242491d1646eb07fcfbdaba0989be0ff8659198ff0e65f0101e80f3ed6671aa1",
+	"isolated-plain": "b8f9b85e984dfda20dadbb8278f52d7184a060288365595a81d587b3d3ffc84b",
+	"isolated-volumes": "9ffe5d45a4ea0ea2d780e7ba9991b36b98b81fc358088023a518e33babdc24b8",
+	"labels-compose": "800da11905b54a01a1559f77c2c63acb4c94a1651b644456f8c3ace4aa4c89b0",
+	"labels-stack": "cd12fdf160028dbdc902c0f5d42d4e529759fc2a5b73006e9aaafe021042aa27",
+	"networks-empty": "44d6ce681e649941f6f7cfb3afb51e18e6272cb0237f3a7beb04ebcf9d88fb72",
+	"networks-isolated": "7edfbe6fadc07f561791d73e0cccc80dc8c0d8823eaaf6c105786cf34c9af236",
+	"networks-shared": "c3784007bb8101cea8981631a32e8dfefb15299f74e5e7d92bdcb1b933d994ca",
+	"resolve-compose": "a58443b2e7001a3d89db7e1a09c5d8a4a037ba666423c746e5e73bdbbb64d71e",
+	"resolve-detach": "5e96393ee60919ea2667740887c3ac9c0b3ab939e304c0eb6d435c5133f2ad68",
+	"resolve-detachStack": "1d59a61d8c584e171974c9bc34a30d45b2e0806cf2b762c20bd241801a8734ec",
+	"resolve-extraNetworks": "f9807b7a59cc737f136cf0d26341872cfa043a5f8b0450c7dea44c6633d4396f",
+	"resolve-isolated": "cf4e9c7da14f2f235b41ebb23e34fc99d4619c0ae7f8527d963af555fb70ee7d",
+	"resolve-isolatedExtra": "48972ba3e591df5bf8933d8ba9cb3d586da00e9df460904a73cfd03cf17ff53e",
+	"resolve-randomized": "0d568d6e07bbbe4c857e26326a93ecbc49d15af9643dec4f8468b0aae08a4e2e",
+	"resolve-stack": "17c3ca4cf7308a9e954626d5e1c2b46d1bdc21f2283ac8c58a8661c1d546176b"
+}

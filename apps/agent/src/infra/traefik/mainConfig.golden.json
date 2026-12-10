@@ -1,0 +1,8 @@
+{
+	"main-default": "d249fda104e8816bb82b018591ba0eaffce3a701e16d3bc54a635431e2516477",
+	"main-swarm-dashboard": "ce11738c1b2c055cff15c78d2faa818b423834182e513f605db49615df8f9984",
+	"main-swarm-plain": "d249fda104e8816bb82b018591ba0eaffce3a701e16d3bc54a635431e2516477",
+	"main-worker-dashboard": "afd7b13a0ac6c31402d6fe08c031341646ae62816079a74a522b0fbbfcf7bf62",
+	"main-worker-plain": "8f3d5e6b7e8140dac6d314da8d9e4974c4ac92bc718e7826fd20cd7928a7c95f",
+	"middlewares": "7f0ce48285d4f3a8730c71f820c53d38aeb1588350b531687b52fbcc9415b0d8"
+}

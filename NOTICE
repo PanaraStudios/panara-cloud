@@ -1,0 +1,59 @@
+Panara Cloud
+Copyright 2026 Panara Studios
+
+Panara Cloud is licensed under the MIT License (see LICENSE).
+
+Portions Copyright 2026-present Dokploy Technology, Inc., licensed under the
+Apache License 2.0 (see LICENSES/Apache-2.0.txt).
+
+The panara-cloud-convex image (deploy/convex) redistributes the unmodified
+Convex self-hosted backend binary and its start-up scripts
+(https://github.com/convex/convex-backend), Copyright Convex, Inc., under the
+Functional Source License 1.1 with Apache 2.0 future license
+(FSL-1.1-Apache-2.0; deploy/convex/LICENSE.md, also /convex/LICENSE.md in the
+image). It also carries Node.js from the same upstream image, under the MIT
+License and the licences of its dependencies (deploy/convex/NODE-LICENSE,
+/usr/share/doc/nodejs/LICENSE in the image).
+
+The monitoring collector (apps/monitoring) is a Rust rewrite of an earlier
+collector, Copyright 2025 Mauricio Siu, used under the MIT License. Its routes,
+database layout and behaviour follow that work, so its copyright notice is kept
+here; the MIT permission notice printed below applies to it as well.
+
+The web app's icons (apps/web/components/glyphs) include shapes from Iconoir
+(https://iconoir.com), used under the MIT License:
+
+  MIT License
+
+  Copyright (c) 2021 Luca Burgio
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+  The iconoir-react package of the same release states "Copyright (c) 2021
+  Daniel Martin" under the same terms.
+
+Brand logos in the web app are Simple Icons paths (https://simpleicons.org,
+CC0-1.0); the few marks under other licences (CC BY, Apache-2.0, MIT,
+BSD-3-Clause) are credited in apps/web/components/icons/README.md. The logos
+remain trademarks of their owners.
+
+The PostgreSQL and MySQL logos (apps/web/components/icons/database-marks.tsx)
+are drawings from Devicon 2.17.0 (https://devicon.dev), used under the MIT
+License, Copyright (c) 2015 konpa, on the same MIT terms as printed above.
+They too remain trademarks of their owners.

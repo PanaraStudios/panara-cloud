@@ -1,0 +1,375 @@
+[
+	{
+		"slug": "03-projects",
+		"title": "Projects and environments",
+		"steps": ["Project", "Production", "Staging", "Services", "Switch"],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 546],
+			[340, 542],
+			[360, 556],
+			[375, 545],
+			[390, 556],
+			[400, 563],
+			[412, 572],
+			[419, 577],
+			[430, 585],
+			[460, 607],
+			[500, 637],
+			[560, 660],
+			[640, 714]
+		]
+	},
+	{
+		"slug": "04-applications",
+		"title": "From source to a live app",
+		"steps": [
+			"Choose a source",
+			"Build an image",
+			"Start the app",
+			"Send visitors",
+			"Redeploy"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 481],
+			[340, 493],
+			[360, 462],
+			[375, 471],
+			[390, 480],
+			[400, 486],
+			[412, 493],
+			[419, 497],
+			[430, 504],
+			[460, 522],
+			[500, 546],
+			[560, 582],
+			[640, 692]
+		]
+	},
+	{
+		"slug": "05-compose",
+		"title": "Compose projects and networks",
+		"steps": [
+			"One file",
+			"Private network",
+			"Private route",
+			"Web joins",
+			"Shared route"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 578],
+			[340, 576],
+			[360, 576],
+			[375, 562],
+			[390, 572],
+			[400, 579],
+			[412, 587],
+			[419, 571],
+			[430, 549],
+			[460, 569],
+			[500, 596],
+			[560, 636],
+			[640, 751]
+		]
+	},
+	{
+		"slug": "06-databases",
+		"title": "Databases and backups",
+		"steps": [
+			"Your database",
+			"Schedule",
+			"Send backup",
+			"Keep the latest",
+			"Restore"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 597],
+			[340, 583],
+			[360, 548],
+			[375, 558],
+			[390, 568],
+			[400, 575],
+			[412, 583],
+			[419, 588],
+			[430, 575],
+			[460, 596],
+			[500, 623],
+			[560, 665],
+			[640, 760]
+		]
+	},
+	{
+		"slug": "08-servers",
+		"title": "Servers and the agent",
+		"steps": [
+			"One-line command",
+			"Run on your server",
+			"It calls in",
+			"Setup",
+			"Agent over SSH"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 707],
+			[340, 692],
+			[360, 652],
+			[375, 643],
+			[390, 654],
+			[400, 647],
+			[412, 656],
+			[419, 661],
+			[430, 669],
+			[460, 656],
+			[500, 685],
+			[560, 709],
+			[640, 828]
+		]
+	},
+	{
+		"slug": "10-env-vars",
+		"title": "Environment variables",
+		"steps": [
+			"Project variable",
+			"Environment variable",
+			"Save references",
+			"Deploy each app",
+			"Change and redeploy"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 609],
+			[340, 595],
+			[360, 575],
+			[375, 587],
+			[390, 598],
+			[400, 605],
+			[412, 614],
+			[419, 606],
+			[430, 600],
+			[460, 622],
+			[500, 652],
+			[560, 697],
+			[640, 817]
+		]
+	},
+	{
+		"slug": "11-volumes",
+		"title": "Volumes: files that survive a deploy",
+		"steps": ["Link a volume", "Save files", "Redeploy", "Back up", "Restore"],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 597],
+			[340, 591],
+			[360, 605],
+			[375, 616],
+			[390, 626],
+			[400, 609],
+			[412, 618],
+			[419, 602],
+			[430, 610],
+			[460, 602],
+			[500, 630],
+			[560, 672],
+			[640, 769]
+		]
+	},
+	{
+		"slug": "12-logs",
+		"title": "Logs, metrics and monitoring",
+		"steps": ["Live logs", "Search logs", "Build logs", "Usage charts"],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 435],
+			[340, 447],
+			[360, 459],
+			[375, 468],
+			[390, 477],
+			[400, 483],
+			[412, 490],
+			[419, 494],
+			[430, 500],
+			[460, 498],
+			[500, 522],
+			[560, 557],
+			[640, 671]
+		]
+	},
+	{
+		"slug": "13-previews",
+		"title": "Preview deployments",
+		"steps": [
+			"Open a pull request",
+			"Build a preview",
+			"Open the link",
+			"Update the preview",
+			"Close or merge"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 574],
+			[340, 543],
+			[360, 554],
+			[375, 563],
+			[390, 551],
+			[400, 529],
+			[412, 536],
+			[419, 540],
+			[430, 546],
+			[460, 563],
+			[500, 586],
+			[560, 600],
+			[640, 709]
+		]
+	},
+	{
+		"slug": "14-schedules",
+		"title": "How schedules run commands",
+		"steps": ["Set a time", "Time arrives", "Command runs", "Read the log"],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 442],
+			[340, 455],
+			[360, 429],
+			[375, 439],
+			[390, 448],
+			[400, 454],
+			[412, 462],
+			[419, 437],
+			[430, 444],
+			[460, 462],
+			[500, 487],
+			[560, 524],
+			[640, 636]
+		]
+	},
+	{
+		"slug": "15-notifications",
+		"title": "Notifications",
+		"steps": ["Choose events", "An event happens", "Match channels", "Send"],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 498],
+			[340, 472],
+			[360, 478],
+			[375, 485],
+			[390, 488],
+			[400, 493],
+			[412, 499],
+			[419, 502],
+			[430, 508],
+			[460, 502],
+			[500, 521],
+			[560, 550],
+			[640, 653]
+		]
+	},
+	{
+		"slug": "16-members",
+		"title": "Members and permissions",
+		"steps": [
+			"Send the invite",
+			"Join as a Member",
+			"Give access",
+			"Allow deletion",
+			"Open Web"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 576],
+			[340, 577],
+			[360, 592],
+			[375, 590],
+			[390, 572],
+			[400, 580],
+			[412, 589],
+			[419, 595],
+			[430, 603],
+			[460, 626],
+			[500, 657],
+			[560, 683],
+			[640, 804]
+		]
+	},
+	{
+		"slug": "18-templates",
+		"title": "Templates",
+		"steps": [
+			"Pick a template",
+			"Use this template",
+			"Service created",
+			"Domain added",
+			"Deploy"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 528],
+			[340, 526],
+			[360, 525],
+			[375, 520],
+			[390, 529],
+			[400, 536],
+			[412, 543],
+			[419, 548],
+			[430, 555],
+			[460, 553],
+			[500, 578],
+			[560, 616],
+			[640, 728]
+		]
+	},
+	{
+		"slug": "19-registries",
+		"title": "Registries and private images",
+		"steps": [
+			"Build image",
+			"Push to registry",
+			"Pull with saved login",
+			"Run container"
+		],
+		"hidesButtonWithShot": true,
+		"heights": [
+			[320, 575],
+			[340, 547],
+			[360, 559],
+			[375, 530],
+			[390, 539],
+			[400, 545],
+			[412, 552],
+			[419, 556],
+			[430, 520],
+			[460, 517],
+			[500, 541],
+			[560, 577],
+			[640, 687]
+		]
+	},
+	{
+		"slug": "21-panel-backups",
+		"title": "Panel backups",
+		"steps": [
+			"Make a backup",
+			"Send to storage",
+			"Keep the latest",
+			"Restore files"
+		],
+		"hidesButtonWithShot": false,
+		"heights": [
+			[320, 494],
+			[340, 480],
+			[360, 481],
+			[375, 492],
+			[390, 503],
+			[400, 510],
+			[412, 519],
+			[419, 525],
+			[430, 533],
+			[460, 555],
+			[500, 585],
+			[560, 630],
+			[640, 749]
+		]
+	}
+]
