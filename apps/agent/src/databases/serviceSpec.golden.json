@@ -1,0 +1,15 @@
+{
+	"spec-libsql": "e2d52bc4d752801fdb20f0a12b7daa82ce873e38c1f3279e6a6bbf9f00891334",
+	"spec-libsqlReplica": "ecbe4717e106479d7909a262fe49b71ae58ef15033e2e85df7cb5954091d32f3",
+	"spec-libsqlReplicaNoUrl": "6d922f8ebf0a7788a63375bcadb3c7ea5c9f403ffb8ecee6054862b4f04b9aa4",
+	"spec-mariadb": "83046745aa33aeb5cd51321dd0537301c49d8467ff7e74391067fa468d23e8e1",
+	"spec-mongo": "20f0401e75cd45a9b158e5c652fa5c366c42a221511146ab82aca0e57d9b6d3a",
+	"spec-mongoReplica": "e18ff59d3650eafb1796184aef886e63419376c2e9a43111b6953c61335c9b02",
+	"spec-mongoReplicaCommand": "24343d83924611f3c63116d01aefdf80eab5f5e5ddf28540d3fae1b86f08af30",
+	"spec-mysql": "3af9e89a3cee8d34f3355d54a2f467a663b3f0976783ef67dce358d05a0c33e9",
+	"spec-mysqlRoot": "337685917db57a7ee5ac6c445fde2ddb28b3dd33d7c1138f4868fe89be8de166",
+	"spec-noMounts": "c8b57bb03260b06482858309b09e9bd4fda911a7fbbd7fa08d95cdd650125c37",
+	"spec-postgres": "f36c1ae418b46052c44850b96aee701ba3ac2c1adf5a9ed53b3ad9404babc590",
+	"spec-redis": "c2fb7eba141a465000880df3e588dcdb62b485cfa8bbc97b88aade24e3966f14",
+	"spec-redisCustom": "add7386607dda3b5a1b302f17588dfb59cbe5c615f70c42a2ff44b3421164a05"
+}

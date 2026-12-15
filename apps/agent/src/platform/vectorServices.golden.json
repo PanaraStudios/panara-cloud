@@ -1,0 +1,15 @@
+{
+	"cadvisor-settings": "2ff5879052824525ab9a2298e764e1fd4c989eaff14defd30440c58e3cd0fb9d",
+	"first-deploy-commands": "8f424c08fb82c043c14b17ca83138bd0e0f4ccff2a86107e26374fd89acefa31",
+	"first-deploy-docker": "2d5b807d73c8d70f561f1eda4aa14f37fc5a170569a8c0580088f43adb693c2d",
+	"first-deploy-log": "aaf924164bf72b15fdf07f63037664bc6c9e215c9baa4d1cb1e7d086532a1b5f",
+	"metrics-off-docker": "b0c5ec368672a445dacd1e7f4a3a645e0ccae791bf2c14c7df84e3f4362ae4ee",
+	"metrics-off-log": "4b62b6488aff97b6e1c0e10d89d47035b1f89b728b9677a285d53c17871d9faf",
+	"remove-commands": "3cc32289433d5b47379be86328ef4a2b72001c685295c63341357f34feba4e7c",
+	"remove-docker": "fa6e681481dd87d2d258c3efa8de73e84354a7fad7ae1ed49899a94dcdc4f8c6",
+	"remove-log": "9eec5c1f9e5a6ce5583d54ce9a785c81bf97ba1f25b271e11868100204f859a1",
+	"states-docker": "69be32320af102e8f2596d66418335875cf3b1e1ca178d7e3c93fe45e7bf6cee",
+	"update-docker": "6e39cda19637ecdc4b6c53cb45bfde4a5328396895023b4b59b38fa9e857490b",
+	"update-log": "aedce9b891d9c5197db83aa6f9cd8bcf1e2cdfc8aca665ed4f54b374ad341579",
+	"vector-settings": "ecf915ed79e1111bd413e59357661ef9bf4150ab75410401f0c931b2be92a86d"
+}

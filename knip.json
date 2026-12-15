@@ -1,0 +1,43 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"ignoreExportsUsedInFile": true,
+	"ignoreBinaries": ["rclone"],
+	"workspaces": {
+		".": {
+			"entry": ["scripts/*.mjs"]
+		},
+		"apps/web": {
+			"entry": [
+				"app/**/{page,layout,error,not-found,global-error}.tsx",
+				"lib/*.test.ts",
+				"scripts/*.mjs",
+				"tests/e2e/**/*.ts",
+				"tests/harness/**/*.ts",
+				"tests/harness/translate-harness.tsx",
+				"tests/harness/dns-status-harness.tsx"
+			],
+			"project": ["**/*.{ts,tsx,mjs,css}", "!server/**"]
+		},
+		"apps/agent": {
+			"entry": [
+				"src/panelSetup.ts",
+				"src/migrate/main.ts",
+				"src/dev/*.ts",
+				"src/**/*.test.ts",
+				"docker/*.mjs"
+			],
+			"project": ["**/*.{ts,mjs}"]
+		},
+		"packages/backend": {
+			"entry": ["convex/**/*.ts", "scripts/*.{ts,mjs}"],
+			"project": ["convex/**/*.ts", "scripts/**/*.{ts,mjs}"]
+		}
+	},
+	"ignoreIssues": {
+		"apps/web/components/ui/**": ["exports", "types"],
+		"apps/web/lib/auth/errors.ts": ["duplicates"],
+		"apps/agent/src/host/index.ts": ["types"],
+		"apps/agent/src/infra/traefik/index.ts": ["exports", "types"],
+		"apps/agent/src/live/sandbox.ts": ["exports"]
+	}
+}

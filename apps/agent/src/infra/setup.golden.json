@@ -1,0 +1,11 @@
+{
+	"audit-script": "efe0792f42dc646753ced71132269e17617312c47b853a2083b8b4cdd228de62",
+	"setup-build": "8399c6dfe7f1cf2f895a9949bae6f0a72cc5fa052358290d6b467c54904e815a",
+	"setup-deploy": "988c6a879dab0a66085fd05c38580ae8de5620842afc37af0eae79e05b421557",
+	"setup-deploy-public-advertised": "429fc3ab47970e07ab41d2d5ce185a47b0f1433d5db14b8fc840919d54df29cf",
+	"swarm-role-command": "e403821f4616116c276ebebf1a09f4a6c63e16c0f98e4d5e5f96d98fd7c02881",
+	"validate-command": "25ecfad573feaaf15235711d314d1e4187d8de43dd4945109709527911e22274",
+	"validate-result": "bdde771773ace6a376899ada61affab320b9556c4c7ff69d6362e3e7cf23c82b",
+	"validate-result-empty": "1ee7143158a5f61c10fae42f9e3ebfefe0e8b80d6cb6b233e716d8fe8e3bbd1a",
+	"validate-script": "74bee0bcc78a3952006214c2d7d3d2f8dee4fe83ac94c055f51077a08e7efda7"
+}
